@@ -1,0 +1,67 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  USER
+  ADMIN
+}
+
+enum BookingStatus {
+  CONFIRMED
+  CANCELLED
+}
+
+model User {
+  id           String    @id @default(uuid())
+  name         String
+  email        String    @unique
+  passwordHash String    @map("password_hash")
+  role         Role      @default(USER)
+  createdAt    DateTime  @default(now()) @map("created_at")
+  updatedAt    DateTime  @updatedAt @map("updated_at")
+  bookings     Booking[]
+
+  @@map("users")
+}
+
+model Event {
+  id             String    @id @default(uuid())
+  eventCode      String    @unique @map("event_code")
+  name           String
+  venue          String
+  category       String
+  dateTime       DateTime  @map("date_time")
+  ticketPrice    Int       @map("ticket_price")
+  availableSeats Int       @map("available_seats")
+  createdAt      DateTime  @default(now()) @map("created_at")
+  updatedAt      DateTime  @updatedAt @map("updated_at")
+  bookings       Booking[]
+
+  @@index([category])
+  @@index([dateTime])
+  @@map("events")
+}
+
+model Booking {
+  id         String        @id @default(uuid())
+  userId     String        @map("user_id")
+  eventId    String        @map("event_id")
+  tickets    Int
+  unitPrice  Int           @map("unit_price")
+  totalPrice Int           @map("total_price")
+  bookedAt   DateTime      @default(now()) @map("booked_at")
+  status     BookingStatus @default(CONFIRMED)
+
+  user  User  @relation(fields: [userId], references: [id], onDelete: Cascade)
+  event Event @relation(fields: [eventId], references: [id], onDelete: Restrict)
+
+  @@index([userId])
+  @@index([eventId])
+  @@map("bookings")
+}
