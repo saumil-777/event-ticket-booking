@@ -9,3 +9,7 @@ export function getJwtSecret(): string {
 export function getJwtExpiresIn(): string {
   return process.env.JWT_EXPIRES_IN || '1d';
 }
+
+export function getCorsOrigin(): string {
+  return process.env.CORS_ORIGIN?.trim() || 'http://localhost:5173';
+}
