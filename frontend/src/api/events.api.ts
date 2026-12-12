@@ -1,5 +1,10 @@
 import { apiRequest } from './client';
-import { EventItem, EventSearchFilters } from '../types';
+import {
+  CreateEventPayload,
+  EventItem,
+  EventSearchFilters,
+  UpdateEventPayload
+} from '../types';
 
 export function listEventsApi(): Promise<{ events: EventItem[] }> {
   return apiRequest<{ events: EventItem[] }>('/events');
@@ -22,4 +27,39 @@ export function searchEventsApi(
   return apiRequest<{ events: EventItem[] }>(
     query ? `/events/search?${query}` : '/events/search'
   );
+}
+
+export function createEventApi(
+  payload: CreateEventPayload
+): Promise<{ event: EventItem }> {
+  return apiRequest<{ event: EventItem }>('/events', {
+    method: 'POST',
+    body: JSON.stringify(payload)
+  });
+}
+
+export function updateEventApi(
+  id: string,
+  payload: UpdateEventPayload
+): Promise<{ event: EventItem }> {
+  return apiRequest<{ event: EventItem }>(`/events/${id}`, {
+    method: 'PUT',
+    body: JSON.stringify(payload)
+  });
+}
+
+export function deleteEventApi(id: string): Promise<{ message: string }> {
+  return apiRequest<{ message: string }>(`/events/${id}`, {
+    method: 'DELETE'
+  });
+}
+
+export function addEventSeatsApi(
+  id: string,
+  seats: number
+): Promise<{ event: EventItem }> {
+  return apiRequest<{ event: EventItem }>(`/events/${id}/add-seats`, {
+    method: 'POST',
+    body: JSON.stringify({ seats })
+  });
 }

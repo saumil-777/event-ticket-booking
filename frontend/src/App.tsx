@@ -6,15 +6,7 @@ import { LoginPage } from './pages/LoginPage';
 import { RegisterPage } from './pages/RegisterPage';
 import { EventsPage } from './pages/EventsPage';
 import { MyBookingsPage } from './pages/MyBookingsPage';
-
-function ComingSoonSection({ title, description }: { title: string; description: string }) {
-  return (
-    <section className="max-w-3xl mx-auto mt-10 rounded-xl bg-white shadow-sm border border-slate-200 p-8">
-      <h1 className="text-2xl font-bold text-slate-900">{title}</h1>
-      <p className="mt-2 text-sm text-slate-600">{description}</p>
-    </section>
-  );
-}
+import { AdminEventsPage } from './pages/AdminEventsPage';
 
 export default function App() {
   return (
@@ -40,10 +32,7 @@ export default function App() {
                 path="/admin/events"
                 element={
                   <ProtectedRoute requiredRole="ADMIN">
-                    <ComingSoonSection
-                      title="Admin Event Management"
-                      description="Admin event management will be added in the next phase."
-                    />
+                    <AdminEventsPage />
                   </ProtectedRoute>
                 }
               />

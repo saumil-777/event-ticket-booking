@@ -63,3 +63,15 @@ export interface EventSearchFilters {
   minPrice?: number;
   maxPrice?: number;
 }
+
+export interface CreateEventPayload {
+  eventCode: string;
+  name: string;
+  venue: string;
+  category: string;
+  dateTime: string;
+  ticketPrice: number;
+  availableSeats: number;
+}
+
+export type UpdateEventPayload = Partial<CreateEventPayload>;
