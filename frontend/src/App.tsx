@@ -4,6 +4,7 @@ import { Navbar } from './components/Navbar';
 import { ProtectedRoute } from './components/ProtectedRoute';
 import { LoginPage } from './pages/LoginPage';
 import { RegisterPage } from './pages/RegisterPage';
+import { EventsPage } from './pages/EventsPage';
 
 function ComingSoonSection({ title, description }: { title: string; description: string }) {
   return (
@@ -23,15 +24,7 @@ export default function App() {
           <main className="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 pb-12">
             <Routes>
               <Route path="/" element={<Navigate to="/events" replace />} />
-              <Route
-                path="/events"
-                element={
-                  <ComingSoonSection
-                    title="Upcoming Events"
-                    description="Event discovery and booking will be added in the next phase."
-                  />
-                }
-              />
+              <Route path="/events" element={<EventsPage />} />
               <Route path="/login" element={<LoginPage />} />
               <Route path="/register" element={<RegisterPage />} />
               <Route

@@ -23,3 +23,43 @@ export interface BackendErrorResponse {
     details?: unknown;
   };
 }
+
+export interface EventItem {
+  id: string;
+  eventCode: string;
+  name: string;
+  venue: string;
+  category: string;
+  dateTime: string;
+  ticketPrice: number;
+  availableSeats: number;
+  createdAt: string;
+  updatedAt: string;
+}
+
+export type BookingStatus = 'CONFIRMED' | 'CANCELLED';
+
+export interface BookingItem {
+  id: string;
+  userId: string;
+  eventId: string;
+  tickets: number;
+  unitPrice: number;
+  totalPrice: number;
+  bookedAt: string;
+  status: BookingStatus;
+  event?: Pick<
+    EventItem,
+    'id' | 'eventCode' | 'name' | 'venue' | 'category' | 'dateTime' | 'ticketPrice' | 'availableSeats'
+  >;
+}
+
+export interface EventSearchFilters {
+  name?: string;
+  venue?: string;
+  category?: string;
+  startDate?: string;
+  endDate?: string;
+  minPrice?: number;
+  maxPrice?: number;
+}
