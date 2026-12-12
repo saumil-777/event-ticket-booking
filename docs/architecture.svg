@@ -1,0 +1,128 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 640" width="1120" height="640" role="img" aria-label="Event Ticket Booking System Architecture">
+  <defs>
+    <style>
+      .title { font: 700 20px system-ui, -apple-system, Segoe UI, Roboto, sans-serif; fill: #0f172a; }
+      .subtitle { font: 500 13px system-ui, -apple-system, Segoe UI, Roboto, sans-serif; fill: #475569; }
+      .zone-title { font: 700 13px system-ui, -apple-system, Segoe UI, Roboto, sans-serif; fill: #334155; letter-spacing: 0.04em; text-transform: uppercase; }
+      .box-title { font: 700 14px system-ui, -apple-system, Segoe UI, Roboto, sans-serif; fill: #0f172a; }
+      .box-text { font: 400 12px system-ui, -apple-system, Segoe UI, Roboto, sans-serif; fill: #334155; }
+      .mono { font: 600 11.5px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fill: #1e293b; }
+      .edge-label { font: 600 11.5px system-ui, -apple-system, Segoe UI, Roboto, sans-serif; fill: #1d4ed8; }
+      .edge-label-db { font: 600 11.5px system-ui, -apple-system, Segoe UI, Roboto, sans-serif; fill: #0f766e; }
+    </style>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563eb"/>
+    </marker>
+    <marker id="arrow-teal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0d9488"/>
+    </marker>
+    <marker id="arrow-slate" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/>
+    </marker>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1120" height="640" rx="12" fill="#f8fafc"/>
+
+  <!-- Header -->
+  <text x="36" y="40" class="title">Event Ticket Booking System — System Architecture</text>
+  <text x="36" y="62" class="subtitle">Deployed on Railway (Frontend Service, Express/Prisma Backend Service, Managed PostgreSQL)</text>
+
+  <!-- Railway Cloud Container -->
+  <rect x="24" y="84" width="1072" height="532" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <text x="42" y="108" class="zone-title">Railway Production Environment</text>
+
+  <!-- Frontend Zone -->
+  <rect x="44" y="128" width="260" height="464" rx="10" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.5"/>
+  <text x="60" y="154" class="zone-title" fill="#1e40af">Frontend Service</text>
+  <text x="60" y="172" class="box-text">React + TypeScript + Vite + Tailwind</text>
+
+  <rect x="60" y="192" width="228" height="96" rx="8" fill="#ffffff" stroke="#bfdbfe" stroke-width="1.2"/>
+  <text x="74" y="214" class="box-title">Pages &amp; Routing</text>
+  <text x="74" y="234" class="box-text">• EventsPage &amp; BookingModal</text>
+  <text x="74" y="252" class="box-text">• MyBookingsPage &amp; CancelModal</text>
+  <text x="74" y="270" class="box-text">• AdminEventsPage (ADMIN guard)</text>
+
+  <rect x="60" y="304" width="228" height="84" rx="8" fill="#ffffff" stroke="#bfdbfe" stroke-width="1.2"/>
+  <text x="74" y="326" class="box-title">AuthContext &amp; Guards</text>
+  <text x="74" y="346" class="box-text">• Login / Register state &amp; JWT storage</text>
+  <text x="74" y="364" class="box-text">• ProtectedRoute + role checks</text>
+
+  <rect x="60" y="404" width="228" height="84" rx="8" fill="#ffffff" stroke="#bfdbfe" stroke-width="1.2"/>
+  <text x="74" y="426" class="box-title">API Client (fetch)</text>
+  <text x="74" y="446" class="box-text">• VITE_API_BASE_URL</text>
+  <text x="74" y="464" class="box-text">• Bearer JWT + structured errors</text>
+
+  <rect x="60" y="504" width="228" height="68" rx="8" fill="#dbeafe" stroke="#60a5fa" stroke-width="1"/>
+  <text x="74" y="528" class="box-title">Vite Preview Server</text>
+  <text x="74" y="548" class="mono">0.0.0.0:$PORT (HTTPS)</text>
+
+  <!-- Arrow Frontend -> Backend -->
+  <line x1="304" y1="356" x2="380" y2="356" stroke="#2563eb" stroke-width="2.2" marker-end="url(#arrow-blue)"/>
+  <text x="312" y="328" class="edge-label">HTTPS</text>
+  <text x="310" y="344" class="edge-label">REST + JWT</text>
+  <text x="315" y="376" class="edge-label">JSON</text>
+
+  <!-- Backend Zone -->
+  <rect x="384" y="128" width="420" height="464" rx="10" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.5"/>
+  <text x="400" y="154" class="zone-title">Backend Service (Node.js 22 + Express 5 + TS)</text>
+
+  <!-- Middleware Layer -->
+  <rect x="400" y="172" width="388" height="90" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="414" y="194" class="box-title">1. Security &amp; Middleware Layer</text>
+  <text x="414" y="214" class="box-text">• helmet() + cors(CORS_ORIGIN) + express.json()</text>
+  <text x="414" y="232" class="box-text">• Zod validators (validateBody / validateQuery / validateParams)</text>
+  <text x="414" y="250" class="box-text">• authenticate (JWT + DB user/role) &amp; authorize('ADMIN')</text>
+
+  <!-- Routes & Controllers -->
+  <rect x="400" y="276" width="388" height="82" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="414" y="298" class="box-title">2. Routes &amp; Thin Controllers</text>
+  <text x="414" y="318" class="mono">/api/health   /api/auth   /api/events   /api/bookings</text>
+  <text x="414" y="338" class="box-text">• Maps HTTP requests to service calls; forwards errors to errorHandler</text>
+
+  <!-- Service Layer -->
+  <rect x="400" y="372" width="388" height="96" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="414" y="394" class="box-title">3. Service Layer (Business Logic &amp; Transactions)</text>
+  <text x="414" y="414" class="box-text">• AuthService: bcryptjs (10 rounds) + JWT signing</text>
+  <text x="414" y="432" class="box-text">• EventService: upcoming filter, search, capacity &amp; delete guards</text>
+  <text x="414" y="450" class="box-text">• BookingService: ACID booking &amp; cancellation via prisma.$transaction</text>
+
+  <!-- Repository & Error Layer -->
+  <rect x="400" y="482" width="388" height="92" rx="8" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.2"/>
+  <text x="414" y="504" class="box-title">4. Repositories &amp; Prisma Client</text>
+  <text x="414" y="524" class="box-text">• UserRepository, EventRepository, BookingRepository</text>
+  <text x="414" y="542" class="box-text">• Row locking via $queryRaw: SELECT ... FOR UPDATE</text>
+  <text x="414" y="560" class="box-text">• Centralized errorHandler (AppError + Prisma P2002 → 409)</text>
+
+  <!-- Arrow Backend -> PostgreSQL -->
+  <line x1="804" y1="518" x2="872" y2="518" stroke="#0d9488" stroke-width="2.2" marker-end="url(#arrow-teal)"/>
+  <text x="812" y="492" class="edge-label-db">Prisma</text>
+  <text x="810" y="508" class="edge-label-db">SQL + TX</text>
+  <text x="808" y="538" class="edge-label-db">FOR UPDATE</text>
+
+  <!-- PostgreSQL Zone -->
+  <rect x="876" y="128" width="200" height="464" rx="10" fill="#f0fdfa" stroke="#5eead4" stroke-width="1.5"/>
+  <text x="892" y="154" class="zone-title" fill="#0f766e">PostgreSQL DB</text>
+  <text x="892" y="172" class="box-text">Railway Managed Postgres</text>
+
+  <rect x="892" y="196" width="168" height="96" rx="8" fill="#ffffff" stroke="#99f6e4" stroke-width="1.2"/>
+  <text x="906" y="218" class="box-title">users</text>
+  <text x="906" y="238" class="box-text">• id (UUID PK)</text>
+  <text x="906" y="256" class="box-text">• email (UNIQUE)</text>
+  <text x="906" y="274" class="box-text">• password_hash, role</text>
+
+  <rect x="892" y="308" width="168" height="108" rx="8" fill="#ffffff" stroke="#99f6e4" stroke-width="1.2"/>
+  <text x="906" y="330" class="box-title">events</text>
+  <text x="906" y="350" class="box-text">• id, event_code (UNIQUE)</text>
+  <text x="906" y="368" class="box-text">• name, venue, category</text>
+  <text x="906" y="386" class="box-text">• date_time, ticket_price</text>
+  <text x="906" y="404" class="box-text">• available_seats (Int)</text>
+
+  <rect x="892" y="432" width="168" height="140" rx="8" fill="#ffffff" stroke="#99f6e4" stroke-width="1.2"/>
+  <text x="906" y="454" class="box-title">bookings</text>
+  <text x="906" y="474" class="box-text">• id, user_id, event_id</text>
+  <text x="906" y="492" class="box-text">• tickets (Int)</text>
+  <text x="906" y="510" class="box-text">• unit_price, total_price</text>
+  <text x="906" y="528" class="box-text">• booked_at, status</text>
+  <text x="906" y="548" class="mono">CONFIRMED | CANCELLED</text>
+</svg>
