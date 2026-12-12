@@ -4,6 +4,16 @@ A full-stack Event Ticket Booking System built for the Incubyte Software Craftsp
 
 ---
 
+## Live Application
+
+The application is deployed and hosted on **Railway** (PostgreSQL database, Node.js/Express/Prisma backend, and React/Vite frontend):
+
+- **Frontend Application:** https://frontend-production-b78aff63.up.railway.app
+- **Backend Health Check:** https://backend-production-3b8a6b1c.up.railway.app/api/health
+- **Backend API Base URL:** https://backend-production-3b8a6b1c.up.railway.app/api
+
+---
+
 ## 1. Problem Statement & Objectives
 
 Event ticketing platforms must handle concurrent reservations without overselling seats, preserve historical booking prices even when ticket prices change later, enforce strict role-based access control for event administration, and maintain an immutable audit trail of bookings and cancellations.
