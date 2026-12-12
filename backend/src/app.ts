@@ -3,6 +3,7 @@ import cors from 'cors';
 import helmet from 'helmet';
 import { healthRouter } from './routes/health.routes';
 import { authRouter } from './routes/auth.routes';
+import { eventRouter } from './routes/event.routes';
 import { errorHandler, notFoundHandler } from './middleware/errorHandler';
 
 export function createApp() {
@@ -14,6 +15,7 @@ export function createApp() {
 
   app.use('/api', healthRouter);
   app.use('/api/auth', authRouter);
+  app.use('/api/events', eventRouter);
 
   app.use(notFoundHandler);
   app.use(errorHandler);
