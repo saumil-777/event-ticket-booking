@@ -23,6 +23,17 @@ export class EventRepository {
     return prisma.event.findUnique({ where: { id } });
   }
 
+  async lockById(tx: Prisma.TransactionClient, id: string): Promise<boolean> {
+    const rows = await tx.$queryRaw<{ id: string }[]>`
+      SELECT id
+      FROM events
+      WHERE id = ${id}
+      FOR UPDATE
+    `;
+
+    return rows.length > 0;
+  }
+
   async findUpcoming(now: Date): Promise<Event[]> {
     return prisma.event.findMany({
       where: {
@@ -80,8 +91,11 @@ export class EventRepository {
     return aggregate._sum.tickets ?? 0;
   }
 
-  async hasBookings(eventId: string): Promise<boolean> {
-    const count = await prisma.booking.count({
+  async hasBookings(
+    eventId: string,
+    tx: Prisma.TransactionClient = prisma
+  ): Promise<boolean> {
+    const count = await tx.booking.count({
       where: {
         eventId
       }
@@ -101,8 +115,8 @@ export class EventRepository {
     });
   }
 
-  async delete(id: string): Promise<Event> {
-    return prisma.event.delete({ where: { id } });
+  async delete(id: string, tx: Prisma.TransactionClient = prisma): Promise<Event> {
+    return tx.event.delete({ where: { id } });
   }
 
   async addSeats(id: string, seats: number): Promise<Event> {

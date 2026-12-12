@@ -33,8 +33,8 @@ export class EventService {
 
   async updateEvent(id: string, input: UpdateEventInput): Promise<Event> {
     return prisma.$transaction(async (tx) => {
-      const existing = await tx.event.findUnique({ where: { id } });
-      if (!existing) {
+      const exists = await this.events.lockById(tx, id);
+      if (!exists) {
         throw new NotFoundError('Event not found');
       }
 
@@ -60,17 +60,19 @@ export class EventService {
   }
 
   async deleteEvent(id: string): Promise<void> {
-    const existing = await this.events.findById(id);
-    if (!existing) {
-      throw new NotFoundError('Event not found');
-    }
+    await prisma.$transaction(async (tx) => {
+      const exists = await this.events.lockById(tx, id);
+      if (!exists) {
+        throw new NotFoundError('Event not found');
+      }
 
-    const existingBookings = await this.events.hasBookings(id);
-    if (existingBookings) {
-      throw new ConflictError('Cannot delete an event with existing booking history');
-    }
+      const existingBookings = await this.events.hasBookings(id, tx);
+      if (existingBookings) {
+        throw new ConflictError('Cannot delete an event with existing booking history');
+      }
 
-    await this.events.delete(id);
+      await this.events.delete(id, tx);
+    });
   }
 
   async addSeats(id: string, seats: number): Promise<Event> {

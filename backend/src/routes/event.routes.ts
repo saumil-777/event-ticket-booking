@@ -7,12 +7,14 @@ import {
   searchEvents,
   updateEvent
 } from '../controllers/event.controller';
+import { bookEvent } from '../controllers/booking.controller';
 import { authenticate, authorize } from '../middleware/auth.middleware';
 import {
   validateBody,
   validateParams,
   validateQuery
 } from '../middleware/validate.middleware';
+import { bookTicketsSchema } from '../validators/booking.validator';
 import {
   addSeatsSchema,
   createEventSchema,
@@ -58,4 +60,12 @@ eventRouter.post(
   validateParams(eventIdParamSchema),
   validateBody(addSeatsSchema),
   addSeats
+);
+
+eventRouter.post(
+  '/:id/book',
+  authenticate,
+  validateParams(eventIdParamSchema),
+  validateBody(bookTicketsSchema),
+  bookEvent
 );
