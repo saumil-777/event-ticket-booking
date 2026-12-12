@@ -1,4 +1,5 @@
 import { NextFunction, Request, Response } from 'express';
+import { Prisma } from '@prisma/client';
 import { AppError, NotFoundError } from '../types/errors';
 
 export function notFoundHandler(req: Request, _res: Response, next: NextFunction): void {
@@ -17,6 +18,16 @@ export function errorHandler(
         code: err.code,
         message: err.message,
         ...(err.details !== undefined ? { details: err.details } : {})
+      }
+    });
+    return;
+  }
+
+  if (err instanceof Prisma.PrismaClientKnownRequestError && err.code === 'P2002') {
+    res.status(409).json({
+      error: {
+        code: 'CONFLICT',
+        message: 'Resource already exists'
       }
     });
     return;
