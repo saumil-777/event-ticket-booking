@@ -10,3 +10,15 @@ export function bookEventApi(
     body: JSON.stringify({ tickets })
   });
 }
+
+export function getMyBookingsApi(): Promise<{ bookings: BookingItem[] }> {
+  return apiRequest<{ bookings: BookingItem[] }>('/bookings/me');
+}
+
+export function cancelBookingApi(
+  bookingId: string
+): Promise<{ booking: BookingItem }> {
+  return apiRequest<{ booking: BookingItem }>(`/bookings/${bookingId}/cancel`, {
+    method: 'POST'
+  });
+}

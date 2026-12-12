@@ -5,6 +5,7 @@ import { ProtectedRoute } from './components/ProtectedRoute';
 import { LoginPage } from './pages/LoginPage';
 import { RegisterPage } from './pages/RegisterPage';
 import { EventsPage } from './pages/EventsPage';
+import { MyBookingsPage } from './pages/MyBookingsPage';
 
 function ComingSoonSection({ title, description }: { title: string; description: string }) {
   return (
@@ -31,10 +32,7 @@ export default function App() {
                 path="/bookings"
                 element={
                   <ProtectedRoute>
-                    <ComingSoonSection
-                      title="My Bookings"
-                      description="Booking history and cancellation will be added in the next phase."
-                    />
+                    <MyBookingsPage />
                   </ProtectedRoute>
                 }
               />
